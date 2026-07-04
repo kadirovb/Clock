@@ -1,0 +1,362 @@
+* {
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: #1c1e2b;
+  display: flex;
+  justify-content: center;
+  padding-top: 60px;
+  padding-left: 16px;
+  padding-right: 16px;
+  font-family: sans-serif;
+}
+
+.app {
+  width: 100%;
+  max-width: 460px;
+  background: #181a24;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+/* Tabs */
+.tabs {
+  display: flex;
+}
+
+.tabs__item {
+  flex: 1;
+  text-align: center;
+  padding: 22px 0;
+  color: #cfd2e0;
+  font-size: 16px;
+  letter-spacing: 1px;
+  cursor: pointer;
+  position: relative;
+  background: #12141c;
+}
+
+.tabs__item::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 3px;
+  background: #fff;
+  transform: scaleX(0);
+  transition: transform 0.2s ease;
+}
+
+.status-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #555a6e;
+  margin-left: 8px;
+  vertical-align: middle;
+  transition: background 0.2s ease;
+}
+
+.status-dot--running {
+  background: #4caf50;
+}
+
+.status-dot--stopped {
+  background: #e05c5c;
+}
+
+#tab-clock:checked ~ .tabs .tabs__item:nth-child(1)::after,
+#tab-stopwatch:checked ~ .tabs .tabs__item:nth-child(2)::after {
+  transform: scaleX(1);
+}
+
+#tab-clock:checked ~ .tabs .tabs__item:nth-child(1),
+#tab-stopwatch:checked ~ .tabs .tabs__item:nth-child(2) {
+  color: #fff;
+}
+
+/* Panels */
+.panel {
+  display: none;
+  padding: 60px 40px;
+  flex-direction: column;
+  align-items: center;
+}
+
+#tab-clock:checked ~ .panel--clock {
+  display: flex;
+}
+
+#tab-stopwatch:checked ~ .panel--stopwatch {
+  display: flex;
+}
+
+/* Analog clock */
+.clockface {
+  position: relative;
+  width: 260px;
+  height: 260px;
+  border-radius: 50%;
+  background: #4b4f63;
+}
+
+.clockface__number {
+  position: absolute;
+  color: #fff;
+  font-size: 20px;
+  font-weight: bold;
+}
+.clockface__number--12 {
+  top: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+.clockface__number--3 {
+  right: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+.clockface__number--6 {
+  bottom: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+.clockface__number--9 {
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.clockface__tick {
+  position: absolute;
+  width: 2px;
+  height: 14px;
+  background: #cfd2e0;
+  left: 50%;
+  top: 8px;
+  transform-origin: 1px 122px;
+}
+.clockface__tick--1 {
+  transform: rotate(30deg);
+}
+.clockface__tick--2 {
+  transform: rotate(60deg);
+}
+.clockface__tick--4 {
+  transform: rotate(120deg);
+}
+.clockface__tick--5 {
+  transform: rotate(150deg);
+}
+.clockface__tick--7 {
+  transform: rotate(210deg);
+}
+.clockface__tick--8 {
+  transform: rotate(240deg);
+}
+.clockface__tick--10 {
+  transform: rotate(300deg);
+}
+.clockface__tick--11 {
+  transform: rotate(330deg);
+}
+
+.clockface__hand {
+  position: absolute;
+  left: 50%;
+  bottom: 50%;
+  transform-origin: bottom center;
+  background: #000;
+  border-radius: 4px;
+}
+.clockface__hand--hour {
+  width: 5px;
+  height: 65px;
+  margin-left: -2.5px;
+}
+.clockface__hand--minute {
+  width: 3px;
+  height: 90px;
+  margin-left: -1.5px;
+}
+.clockface__hand--second {
+  width: 2px;
+  height: 100px;
+  margin-left: -1px;
+  background: #fff;
+}
+
+.clockface__center {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  background: #000;
+  border-radius: 50%;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+}
+
+/* Digital time */
+.digital {
+  margin-top: 50px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.digital__box {
+  background: #2c2f42;
+  color: #fff;
+  font-size: 22px;
+  font-weight: bold;
+  padding: 12px 20px;
+  border-radius: 8px;
+}
+
+.digital__colon {
+  color: #fff;
+  font-size: 22px;
+  font-weight: bold;
+}
+
+/* Stopwatch */
+.stopwatch {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 30px;
+  padding: 40px 0;
+}
+
+.stopwatch__display {
+  color: #fff;
+  font-size: 40px;
+  font-weight: bold;
+}
+
+.stopwatch__buttons {
+  display: flex;
+  gap: 12px;
+}
+
+.btn {
+  border: none;
+  padding: 12px 22px;
+  border-radius: 20px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.btn--start {
+  background: #fff;
+  color: #1f2233;
+}
+.btn--stop {
+  background: #2c2f42;
+  color: #fff;
+}
+.btn--clear {
+  background: #e05c5c;
+  color: #fff;
+}
+
+.clock {
+  background: #2d2f47;
+  box-shadow: 0px 1px 3px 0px #0000004d;
+  box-shadow: 0px 4px 8px 3px #00000026;
+  max-width: 350px;
+  width: 100%;
+  margin: 300px auto;
+  border-radius: 40px;
+}
+
+.clock__top {
+  background: #191d2c;
+  padding: 15px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 70px;
+  border-radius: 40px;
+}
+
+.clock__main {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+}
+
+#tab-stopwatch:checked ~ .clock__main {
+  display: flex;
+}
+
+.clock__cards {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.clock__top-title1 {
+  font-size: 17px;
+  font-family: sans-serif;
+  color: #e9e7e7;
+  cursor: pointer;
+}
+
+.clock__top-title2 {
+  font-size: 17px;
+  font-family: sans-serif;
+  color: #e9e7e7;
+  cursor: pointer;
+}
+
+.clock__main {
+  padding: 150px 0;
+}
+
+.clock__card {
+  background: #191d2c;
+  padding: 10px;
+  border-radius: 10px;
+  width: 56px;
+}
+
+.clock__card div {
+  background: #5d5c5c;
+  width: 36px;
+  height: 30px;
+  border-radius: 5px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+}
+
+.clock__card p {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 8px;
+  font-family: sans-serif;
+  color: #fff;
+  font-size: 13px;
+}
+
+.clock__btn {
+  margin-top: 50px;
+  border: none;
+  width: 70px;
+  background: #fff;
+  color: #000;
+  height: 36px;
+  border-radius: 15px;
+  cursor: pointer;
+}

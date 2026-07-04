@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="./style.css" />
+    <title>Document</title>
+  </head>
+  <body>
+    <div class="app">
+      <input type="radio" name="tab" id="tab-clock" checked hidden />
+      <input type="radio" name="tab" id="tab-stopwatch" hidden />
+
+      <div class="tabs">
+        <label for="tab-clock" class="tabs__item">ЧАСЫ</label>
+        <label for="tab-stopwatch" class="tabs__item">
+          СЕКУНДОМЕР
+          <span class="status-dot" id="statusDot"></span>
+        </label>
+      </div>
+
+      <!-- ЧАСЫ -->
+      <div class="panel panel--clock">
+        <div class="clockface">
+          <div class="clockface__number clockface__number--12">12</div>
+          <div class="clockface__number clockface__number--3">3</div>
+          <div class="clockface__number clockface__number--6">6</div>
+          <div class="clockface__number clockface__number--9">9</div>
+
+          <div class="clockface__tick clockface__tick--1"></div>
+          <div class="clockface__tick clockface__tick--2"></div>
+          <div class="clockface__tick clockface__tick--4"></div>
+          <div class="clockface__tick clockface__tick--5"></div>
+          <div class="clockface__tick clockface__tick--7"></div>
+          <div class="clockface__tick clockface__tick--8"></div>
+          <div class="clockface__tick clockface__tick--10"></div>
+          <div class="clockface__tick clockface__tick--11"></div>
+
+          <div
+            class="clockface__hand clockface__hand--hour"
+            id="hourHand"
+          ></div>
+          <div
+            class="clockface__hand clockface__hand--minute"
+            id="minuteHand"
+          ></div>
+          <div
+            class="clockface__hand clockface__hand--second"
+            id="secondHand"
+          ></div>
+          <div class="clockface__center"></div>
+        </div>
+
+        <div class="digital">
+          <span class="digital__box" id="digitalHours">00</span>
+          <span class="digital__colon">:</span>
+          <span class="digital__box" id="digitalMinutes">00</span>
+        </div>
+      </div>
+
+      <!-- СЕКУНДОМЕР -->
+      <div class="clock__main">
+        <div class="clock__cards">
+          <div class="clock__card">
+            <div>0</div>
+            <p>ЧАС.</p>
+          </div>
+          <div class="clock__card">
+            <div>0</div>
+            <p>МИН.</p>
+          </div>
+          <div class="clock__card">
+            <div>0</div>
+            <p>СЕК.</p>
+          </div>
+        </div>
+        <button class="clock__btn" id="stopwatchBtn">START</button>
+      </div>
+    </div>
+
+    <script src="./script.js"></script>
+  </body>
+</html>
